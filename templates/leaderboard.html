@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+<div class="container py-4 gs-reveal">
+    <div class="text-center mb-5 mt-4">
+        <span class="tech-text"
+            style="font-size: 0.75rem; letter-spacing: 3px; color: var(--brand-green); text-transform: uppercase;">Global
+            Network</span>
+        <h2 class="display-4 fw-bold mt-2" style="font-family: 'Space Grotesk';">Community Leaders</h2>
+    </div>
+
+    <div class="row g-4 gs-stagger">
+        <div class="col-lg-8">
+            <div class="bento-item p-4 p-md-5 mb-4 position-relative overflow-hidden">
+                <div class="position-absolute"
+                    style="top:-50%; right:-20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0,229,117,0.1) 0%, transparent 60%); z-index: 0; pointer-events:none;">
+                </div>
+
+                <div class="table-responsive position-relative" style="z-index: 1;">
+                    <table class="table table-hover align-middle text-light mb-0"
+                        style="border-collapse: separate; border-spacing: 0 10px;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid rgba(255,255,255,0.05);">
+                                <th class="text-muted fw-normal pb-3 px-3 border-0">Rank</th>
+                                <th class="text-muted fw-normal pb-3 px-3 border-0">User Node</th>
+                                <th class="text-muted fw-normal pb-3 px-3 border-0">Points</th>
+                                <th class="text-muted fw-normal pb-3 px-3 border-0 text-center">Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr class="hover-target"
+                                style="background: rgba(255,255,255,0.02); {% if user.id == current_user.id %}box-shadow: inset 2px 0 0 var(--brand-green);{% endif %} transition: transform 0.2s;">
+                                <td class="border-0 px-3 py-3 rounded-start">
+                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                                        style="width: 35px; height: 35px; background: {% if loop.index == 1 %}rgba(255,215,0,0.2); color:#ffd700;{% elif loop.index == 2 %}rgba(192,192,192,0.2); color:#c0c0c0;{% elif loop.index == 3 %}rgba(205,127,50,0.2); color:#cd7f32;{% else %}rgba(255,255,255,0.05); color:#fff;{% endif %}">
+                                        {{ loop.index }}
+                                    </div>
+                                </td>
+                                <td class="border-0 px-3 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle me-3"
+                                            style="width: 40px; height: 40px; background: rgba(0,229,117,0.1); color: var(--brand-green); font-weight: bold; font-family: 'Space Grotesk';">
+                                            {{ user.email[0].upper() }}
+                                        </div>
+                                        <span class="fw-semibold" style="letter-spacing: 0.5px;">{{
+                                            user.email.split('@')[0] }}</span>
+                                        {% if user.id == current_user.id %}
+                                        <span class="badge ms-3 bg-success-subtle text-success">YOU</span>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                                <td class="border-0 px-3 py-3 fw-bold"
+                                    style="font-family: 'Space Grotesk'; font-size: 1.1rem; color: var(--brand-green);">
+                                    {{ user.total_points }}</td>
+                                <td class="border-0 px-3 py-3 rounded-end">
+                                    <div class="d-flex align-items-center justify-content-center gap-2">
+                                        <i class="bi bi-fire text-danger"></i> <span class="text-muted small">{{
+                                            user.streak }}</span>
+                                        <div class="progress ms-2"
+                                            style="height: 6px; width: 60px; background: rgba(255,255,255,0.05);">
+                                            <div class="progress-bar bg-success"
+                                                style="width: {{ (user.total_points % 100) }}%; box-shadow: 0 0 5px rgba(0,229,117,0.5);">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="bento-item p-4 mb-4">
+                <h3 class="h5 mb-4" style="font-family: 'Space Grotesk';">Your Status Match</h3>
+                <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary pb-3"
+                    style="border-color: rgba(255,255,255,0.05) !important;">
+                    <span class="text-muted text-uppercase small" style="letter-spacing: 1px;">Current Rank</span>
+                    <span class="fs-4 fw-bold" style="font-family: 'Space Grotesk'; color: #fff;">#{{ current_user_rank
+                        }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="text-muted text-uppercase small" style="letter-spacing: 1px;">To Next Tier</span>
+                    <span class="fs-5 fw-bold" style="color: var(--brand-green);">{{ points_to_next_rank }} PTS</span>
+                </div>
+                <div class="progress mb-2"
+                    style="height: 8px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                    <div class="progress-bar bg-success" role="progressbar"
+                        style="width: {{ weekly_progress }}%; box-shadow: 0 0 10px rgba(0,229,117,0.5);"></div>
+                </div>
+                <small class="text-muted d-block text-end">Tier Progress: {{ weekly_progress }}%</small>
+            </div>
+
+            <div class="bento-item p-4">
+                <h3 class="h5 mb-4" style="font-family: 'Space Grotesk';">Recent Achievements</h3>
+                <div class="achievement-grid d-grid gap-3">
+                    {% set unlocked_achievements = achievements | selectattr('unlocked') | list %}
+                    {% for achievement in unlocked_achievements[:3] %}
+                    <div class="p-3 hover-target d-flex align-items-center"
+                        style="background: rgba(255,255,255,0.02); border-radius: 10px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s;"
+                        onmouseenter="this.style.transform='translateX(5px)'"
+                        onmouseleave="this.style.transform='none'">
+                        <div class="me-3">
+                            <img src="{{ url_for('static', filename='images/' ~ achievement.icon) }}" alt="{{ achievement.title }}" style="width: 32px; height: 32px; filter: drop-shadow(0 0 5px rgba(0,229,117,0.2));">
+                        </div>
+                        <div class="d-flex flex-column">
+                            <span class="fw-semibold text-light" style="font-size: 0.9rem;">{{ achievement.title
+                                }}</span>
+                            <span class="text-muted" style="font-size: 0.70rem; line-height: 1.2;">{{ achievement.desc
+                                }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if not unlocked_achievements %}
+                    <div class="text-muted small">No achievements unlocked yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        gsap.from(".gs-reveal", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from(".gs-stagger > div", { y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.2 });
+
+        // Hover effects for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'scale(1.01) translateX(5px)';
+                row.style.background = 'rgba(255,255,255,0.04)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'none';
+                row.style.background = 'rgba(255,255,255,0.02)';
+            });
+        });
+    });
+</script>
+{% endblock %}

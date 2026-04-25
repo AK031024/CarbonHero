@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4 gs-reveal">
+    <div class="row align-items-center justify-content-between mb-5">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <span class="tech-text"
+                style="font-size: 0.75rem; letter-spacing: 3px; color: var(--brand-green); text-transform: uppercase;">System
+                Status</span>
+            <h1 class="display-4 fw-bold mb-3" style="font-family: 'Space Grotesk';">Welcome Back!</h1>
+            <p class="text-muted fs-5">Your sustainable journey continues in the grid...</p>
+        </div>
+        <div class="col-md-5">
+            <div class="row g-3">
+                <div class="col-6">
+                    <div
+                        class="bento-item text-center p-4 hover-target h-100 d-flex flex-column justify-content-center">
+                        <i class="bi bi-star-fill display-5 mb-3"
+                            style="color: var(--brand-green); text-shadow: 0 0 20px rgba(0,229,117,0.5);"></i>
+                        <h3 class="h2 mb-0 fw-bold">{{ points }}</h3>
+                        <small class="text-muted text-uppercase d-block mt-2"
+                            style="letter-spacing: 1px; font-size: 0.75rem;">Total Points</small>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div
+                        class="bento-item text-center p-4 hover-target h-100 d-flex flex-column justify-content-center">
+                        <i class="bi bi-fire display-5 mb-3"
+                            style="color: #ff3366; text-shadow: 0 0 20px rgba(255,51,102,0.5);"></i>
+                        <h3 class="h2 mb-0 fw-bold">{{ streak }}</h3>
+                        <small class="text-muted text-uppercase d-block mt-2"
+                            style="letter-spacing: 1px; font-size: 0.75rem;">Day Streak</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4 gs-stagger">
+        <div class="col-lg-8">
+            <div class="bento-item p-4 p-md-5 mb-4 position-relative overflow-hidden" style="background: rgba(10, 15, 20, 0.4); border: 1px solid rgba(0, 229, 117, 0.2);">
+                <div class="position-absolute top-0 start-0 p-4 opacity-10" style="pointer-events: none;">
+                    <i class="bi bi-globe" style="font-size: 4rem; color: var(--brand-green);"></i>
+                </div>
+                <div class="position-relative z-index-1">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div>
+                            <h2 class="h3 mb-1 ms-5 ps-3" style="font-family: 'Space Grotesk'; font-weight: 700;">Emissions Offset</h2>
+                            <p class="text-muted ms-5 ps-3 small">You are actively cleaning the atmosphere.</p>
+                        </div>
+                        <div class="text-end">
+                            <div class="display-5 fw-bold" style="color: var(--brand-green); text-shadow: 0 0 15px rgba(0,229,117,0.3);">
+                                {{ "%.1f"|format(carbon_score) }} <span class="fs-5 text-muted">kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equivalents Row -->
+                    <div class="row g-2 mb-4 ms-4 ps-4">
+                        <div class="col-sm-6">
+                            <div class="p-2 px-3 rounded text-light d-flex align-items-center" style="background: rgba(0,229,117,0.05); border-left: 3px solid var(--brand-green);">
+                                <i class="bi bi-tree-fill me-2 fs-5 text-success"></i> 
+                                <div>
+                                    <div class="small fw-bold">{{ "%.1f"|format(trees_equivalent) }} Trees</div>
+                                    <div class="text-muted" style="font-size: 0.65rem;">Planted equivalent</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-2 px-3 rounded text-light d-flex align-items-center" style="background: rgba(0,229,117,0.05); border-left: 3px solid var(--brand-green);">
+                                <i class="bi bi-car-front-fill me-2 fs-5 text-success"></i> 
+                                <div>
+                                    <div class="small fw-bold">{{ "%.1f"|format(miles_avoided) }} Miles</div>
+                                    <div class="text-muted" style="font-size: 0.65rem;">Driving avoided</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row g-4 mt-2 border-top pt-4" style="border-color: rgba(255,255,255,0.05) !important;">
+                        <div class="col-md-7">
+                            <h5 class="text-muted mb-3 fs-6 font-monospace">Emissions Trend (Last 7 Logs)</h5>
+                            <div style="height: 200px; width: 100%;">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <h5 class="text-muted mb-3 fs-6 font-monospace" style="text-align: center;">Category Breakdown</h5>
+                            <div style="height: 200px; width: 100%; position: relative;">
+                                <canvas id="donutChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-item p-4 p-md-5">
+                <h3 class="h4 mb-4" style="font-family: 'Space Grotesk';">Recent Activity Log</h3>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-light mb-0"
+                        style="border-collapse: separate; border-spacing: 0 8px;">
+                        <thead style="border-bottom: 2px solid rgba(255,255,255,0.05);">
+                            <tr>
+                                <th class="text-muted fw-normal pb-3 border-0 px-3">Date</th>
+                                <th class="text-muted fw-normal pb-3 border-0 px-3">Activity</th>
+                                <th class="text-muted fw-normal pb-3 border-0 px-3">Impact</th>
+                                <th class="text-muted fw-normal pb-3 border-0 px-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in carbon_logs %}
+                            <tr class="hover-target"
+                                style="background: rgba(255,255,255,0.02); transition: transform 0.2s;"
+                                onmouseenter="this.style.transform='translateX(5px)'"
+                                onmouseleave="this.style.transform='none'">
+                                <td class="text-secondary border-0 px-3 py-3 rounded-start">{{ log.date.strftime('%b %d,
+                                    %Y') }}</td>
+                                <td class="border-0 px-3 py-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="d-inline-flex align-items-center justify-content-center rounded-circle me-3"
+                                            style="width: 35px; height: 35px; background: rgba(255,255,255,0.05);">
+                                            {% if log.transport_type == 'bike' %}🚲
+                                            {% elif log.transport_type == 'walk' %}🚶
+                                            {% elif log.transport_type == 'car' %}🚗
+                                            {% elif log.transport_type == 'bus' %}🚌
+                                            {% elif log.transport_type == 'train' %}🚂
+                                            {% else %}🌱{% endif %}
+                                        </div>
+                                        <span style="font-size: 0.95rem;">
+                                            {% if log.activity_type == 'voice_input' or log.activity_type == 'custom' %}
+                                            {{ log.description[:40] }}{% if log.description|length > 40 %}...{% endif %}
+                                            {% else %}
+                                            {{ log.transport_type|title }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="border-0 px-3 py-3">
+                                    <div
+                                        class="badge {% if log.total_emissions < 2 %}bg-success-subtle text-success{% else %}bg-warning text-dark{% endif %} p-2 rounded-pill px-3">
+                                        {{ "%.2f"|format(log.total_emissions) }} kg
+                                    </div>
+                                </td>
+                                <td class="border-0 px-3 py-3 rounded-end">
+                                    <div class="progress border border-secondary border-opacity-25"
+                                        style="height: 6px; width: 60px; background: rgba(255,255,255,0.05);">
+                                        <div class="progress-bar bg-success"
+                                            style="width: {{ (log.total_emissions/5)*100 }}%; box-shadow: 0 0 5px rgba(0,229,117,0.5);">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="bento-item p-4 p-md-5 mb-4">
+                <h3 class="h5 mb-4" style="font-family: 'Space Grotesk'; color: #fff;">Quick Interface</h3>
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('log_entry') }}"
+                        class="btn btn-success hover-target py-3 rounded-pill position-relative overflow-hidden text-dark">
+                        <i class="bi bi-plus-circle me-2"></i> Append Log
+                    </a>
+                    <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-light hover-target py-3 rounded-pill">
+                        <i class="bi bi-trophy me-2"></i> Network Ladder
+                    </a>
+                </div>
+            </div>
+
+            <div class="bento-item p-4 p-md-5">
+                <h3 class="h5 mb-4" style="font-family: 'Space Grotesk';">Badges & Titles</h3>
+                <div class="row g-3">
+                    {% for achievement in achievements %}
+                    <div class="col-6">
+                        <div class="text-center p-3 hover-target d-flex flex-column justify-content-center h-100 position-relative {% if not achievement.unlocked %}locked-badge{% endif %}"
+                            style="border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02); transition: transform 0.3s;"
+                            onmouseenter="this.style.transform='scale(1.05)'"
+                            onmouseleave="this.style.transform='none'">
+                            
+                            {% if not achievement.unlocked %}
+                            <div class="position-absolute top-0 end-0 p-2">
+                                <i class="bi bi-lock-fill text-muted" style="font-size: 0.8rem;"></i>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="mb-2">
+                                <img src="{{ url_for('static', filename='images/' ~ achievement.icon) }}" alt="{{ achievement.title }}" class="img-fluid" style="max-height: 60px; filter: drop-shadow(0 0 10px rgba(0,229,117,0.2));">
+                            </div>
+                            <div class="small fw-semibold text-light mb-1">{{ achievement.title }}</div>
+                            <div class="text-muted px-2" style="font-size: 0.65rem; line-height: 1.3;">
+                                {% if achievement.unlocked %}
+                                    {{ achievement.desc }}
+                                {% else %}
+                                    {{ achievement.locked_desc }}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        gsap.from(".gs-reveal", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from(".gs-stagger > div", { y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.2 });
+
+        // Initialize Charts
+        Chart.defaults.color = '#a0aab2';
+        Chart.defaults.font.family = 'Inter';
+
+        // Trend Line Chart
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        const gradientTrend = ctxTrend.createLinearGradient(0, 0, 0, 400);
+        gradientTrend.addColorStop(0, 'rgba(0, 229, 117, 0.4)');
+        gradientTrend.addColorStop(1, 'rgba(0, 229, 117, 0.0)');
+
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: {{ chart_dates | tojson }},
+                datasets: [{
+                    label: 'Emissions (kg CO2)',
+                    data: {{ chart_emissions | tojson }},
+                    borderColor: '#00e575',
+                    backgroundColor: gradientTrend,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#00e575',
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.4 // Smooth curve
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(5, 7, 10, 0.9)',
+                        titleColor: '#00e575',
+                        bodyColor: '#fff',
+                        borderColor: 'rgba(0, 229, 117, 0.2)',
+                        borderWidth: 1,
+                        padding: 10
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+                        ticks: { font: { size: 10 } }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: { font: { size: 10 } }
+                    }
+                }
+            }
+        });
+
+        // Category Donut Chart
+        const ctxDonut = document.getElementById('donutChart').getContext('2d');
+        new Chart(ctxDonut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Transport', 'Energy', 'Diet', 'Other'],
+                datasets: [{
+                    data: {{ chart_categories | tojson }},
+                    backgroundColor: [
+                        '#00ff88', // Transport (Green)
+                        '#ffd700', // Energy (Yellow/Gold)
+                        '#ff3366', // Diet (Red/Pink)
+                        'rgba(255,255,255,0.2)' // Other
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 10,
+                            padding: 15,
+                            font: { size: 11 }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(5, 7, 10, 0.9)',
+                        bodyColor: '#fff',
+                        callbacks: {
+                            label: function(context) {
+                                return ' ' + context.label + ': ' + context.raw + ' kg';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

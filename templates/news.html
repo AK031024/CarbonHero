@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Environmental News{% endblock %}
+
+{% block content %}
+<div class="container py-5 gs-reveal">
+    <div class="text-center mb-5 mt-4">
+        <span class="tech-text"
+            style="font-size: 0.75rem; letter-spacing: 3px; color: var(--brand-green); text-transform: uppercase;">Global
+            Data Stream</span>
+        <h2 class="display-4 fw-bold mt-2" style="font-family: 'Space Grotesk';">Live Environment Feed</h2>
+        {% if news_items %}
+        <p class="text-muted mt-3 font-monospace small">SYNC TIME: {{ fetch_time.strftime('%Y-%m-%d %H:%M:%S UTC') }}
+        </p>
+        {% endif %}
+    </div>
+
+    {% if news_items %}
+    <div class="row row-cols-1 row-cols-lg-2 g-4 gs-stagger">
+        {% for item in news_items %}
+        <div class="col">
+            <div class="bento-item h-100 p-4 d-flex flex-column hover-target"
+                style="transition: all 0.3s; cursor: none;" onmouseenter="this.style.transform='translateY(-5px)'"
+                onmouseleave="this.style.transform='none'">
+                <span class="badge bg-success-subtle align-self-start mb-3 border border-success border-opacity-25"
+                    style="letter-spacing: 1px; font-weight: 500;">{{ item.source }}</span>
+                <h4 class="mb-3" style="font-family: 'Space Grotesk'; line-height: 1.4; color: var(--text-primary);">{{
+                    item.title }}</h4>
+                <p class="text-muted flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">{{ item.description }}
+                </p>
+                <div class="mt-4 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="text-success small fw-bold text-uppercase hover-target"
+                        style="letter-spacing: 1px;">Access Log <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert text-center py-5 border-0 rounded-4" style="background: rgba(255,255,255,0.02);">
+        <i class="bi bi-broadcast text-muted display-1 mb-4 d-block"></i>
+        <h4 class="text-white" style="font-family: 'Space Grotesk';">Stream Offline</h4>
+        <p class="text-muted mb-0">No live data available at the moment. Re-initialize connection later.</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        gsap.from(".gs-reveal", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from(".gs-stagger .col", { y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out", delay: 0.2 });
+    });
+</script>
+{% endblock %}

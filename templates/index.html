@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<style>
+    /* Glowing orb effects */
+    .orb-container {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60vh;
+        height: 60vh;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .orb {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 229, 117, 0.15) 0%, rgba(0, 229, 117, 0) 70%);
+        filter: blur(40px);
+        animation: pulse 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(0.8) translateY(0);
+            opacity: 0.5;
+        }
+
+        100% {
+            transform: scale(1.2) translateY(-30px);
+            opacity: 1;
+        }
+    }
+
+    .hero-content {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        padding-top: 5rem;
+    }
+
+    .tech-text {
+        font-size: 0.85rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--brand-green);
+        margin-bottom: 2.5rem;
+        display: block;
+        font-weight: 600;
+    }
+
+    .bento-item {
+        background: rgba(255, 255, 255, 0.02) !important;
+    }
+
+    .bento-item:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 229, 117, 0.1) !important;
+        border-color: rgba(0, 229, 117, 0.3) !important;
+    }
+</style>
+
+<div class="orb-container">
+    <div class="orb"></div>
+</div>
+
+<div class="container hero-content text-center gs-reveal">
+    <span class="tech-text">Eco Intelligence Engine</span>
+    <h1 class="display-2 fw-bold mb-4" style="line-height: 1.1;">
+        Track Your<br>
+        <span style="color: var(--brand-green); text-shadow: 0 0 40px rgba(0,229,117,0.4);">Carbon Footprint</span>
+    </h1>
+    <p class="lead fs-5 mb-5 text-muted mx-auto" style="max-width: 600px; line-height: 1.6;">
+        Join our network of eco-conscious heroes leveraging data to make a measurable difference for the planet.
+    </p>
+    <div class="d-flex justify-content-center gap-4 mt-2">
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" class="btn btn-success btn-lg px-5 py-3 hover-target shadow-lg">
+            Access Dashboard
+        </a>
+        {% else %}
+        <a href="{{ url_for('signup') }}" class="btn btn-success btn-lg px-5 py-3 hover-target shadow-lg">
+            Initialize Connect
+        </a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5 py-3 hover-target">
+            System Login
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container py-5 mt-4">
+    <div class="row g-4 bento-grid gs-stagger">
+        <div class="col-md-4">
+            <div class="bento-item h-100 text-center p-5 hover-target">
+                <div class="display-4 mb-4"
+                    style="font-family: 'Space Grotesk'; color: var(--brand-green); opacity: 0.8;">01</div>
+                <h3 class="h4 mb-3">Track Impact</h3>
+                <p class="text-muted" style="font-size: 0.95rem; line-height: 1.6;">
+                    Monitor emissions seamlessly with our advanced AI neural tracking matrix. Built for precision.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="bento-item h-100 text-center p-5 hover-target">
+                <div class="display-4 mb-4"
+                    style="font-family: 'Space Grotesk'; color: var(--brand-green); opacity: 0.8;">02</div>
+                <h3 class="h4 mb-3">Earn Honors</h3>
+                <p class="text-muted" style="font-size: 0.95rem; line-height: 1.6;">
+                    Accumulate algorithmic points and ascend the global ecosphere leaderboard. Prove your impact.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="bento-item h-100 text-center p-5 hover-target">
+                <div class="display-4 mb-4"
+                    style="font-family: 'Space Grotesk'; color: var(--brand-green); opacity: 0.8;">03</div>
+                <h3 class="h4 mb-3">Global Mind</h3>
+                <p class="text-muted" style="font-size: 0.95rem; line-height: 1.6;">
+                    Sync with a collective community of environmentally conscious nodes. Scale the movement.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Hero animation
+        gsap.from(".hero-content > *", {
+            y: 40,
+            opacity: 0,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power3.out",
+            delay: 0.1
+        });
+
+        // Bento cards scroll animation
+        gsap.from(".gs-stagger .col-md-4", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.15,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: ".bento-grid",
+                start: "top 85%"
+            }
+        });
+    });
+</script>
+{% endblock %}

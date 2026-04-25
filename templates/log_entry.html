@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% block title %}Log Activity{% endblock %}
+
+{% block content %}
+<div class="container py-4 gs-reveal">
+        <div class="row justify-content-center">
+                <div class="col-lg-8">
+                        <div class="bento-item p-4 p-md-5 position-relative overflow-hidden">
+                                <div class="position-absolute opacity-10"
+                                        style="top: -20%; right: -10%; filter: blur(50px); pointer-events: none;">
+                                        <div
+                                                style="width: 300px; height: 300px; border-radius: 50%; background: var(--brand-green);">
+                                        </div>
+                                </div>
+
+                                <div class="text-center mb-5 position-relative z-index-1">
+                                        <span class="tech-text d-block mb-3"
+                                                style="font-size: 0.75rem; letter-spacing: 3px; color: var(--brand-green); text-transform: uppercase;">Data
+                                                Intake Form</span>
+                                        <h2 class="display-5 fw-bold mb-2" style="font-family: 'Space Grotesk';">Log
+                                                Activity Node</h2>
+                                        <p class="text-muted">Enter quantifiable metrics to update your profile object.
+                                        </p>
+                                </div>
+
+                                <ul class="nav nav-pills nav-justified mb-5 position-relative z-index-1" role="tablist"
+                                        style="background: rgba(255,255,255,0.02); padding: 0.5rem; border-radius: 50px; border: 1px solid rgba(255,255,255,0.05);">
+                                        <li class="nav-item" role="presentation">
+                                                <button class="nav-link active rounded-pill hover-target"
+                                                        data-bs-toggle="tab" data-bs-target="#standard-form"
+                                                        style="font-family: 'Space Grotesk'; font-size: 0.9rem;">
+                                                        Standard Log
+                                                </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                                <button class="nav-link rounded-pill hover-target" data-bs-toggle="tab"
+                                                        data-bs-target="#voice-input"
+                                                        style="font-family: 'Space Grotesk'; font-size: 0.9rem;">
+                                                        Voice Module
+                                                </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                                <button class="nav-link rounded-pill hover-target" data-bs-toggle="tab"
+                                                        data-bs-target="#custom-activity"
+                                                        style="font-family: 'Space Grotesk'; font-size: 0.9rem;">
+                                                        Custom Matrix
+                                                </button>
+                                        </li>
+                                </ul>
+
+                                <div class="tab-content position-relative z-index-1">
+                                        <div class="tab-pane fade show active" id="standard-form">
+                                                <form method="POST">
+                                                        {{ form.hidden_tag() }}
+                                                        <div class="row g-4 mb-4">
+                                                                <div class="col-md-6">
+                                                                        <label class="form-label text-muted small text-uppercase"
+                                                                                style="letter-spacing: 1px; font-weight: 600;">Transport
+                                                                                Vector</label>
+                                                                        {{ form.transport_type(class="form-select
+                                                                        form-select-lg hover-target shadow-none") }}
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                        <label class="form-label text-muted small text-uppercase"
+                                                                                style="letter-spacing: 1px; font-weight: 600;">Distance
+                                                                                Traveled</label>
+                                                                        {{ form.distance(class="form-control
+                                                                        form-control-lg hover-target shadow-none",
+                                                                        placeholder="e.g. 15.5") }}
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                        <label class="form-label text-muted small text-uppercase"
+                                                                                style="letter-spacing: 1px; font-weight: 600;">Energy
+                                                                                Consumed</label>
+                                                                        {{ form.energy_usage(class="form-control
+                                                                        form-control-lg hover-target shadow-none",
+                                                                        placeholder="e.g. 2.4") }}
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                        <label class="form-label text-muted small text-uppercase"
+                                                                                style="letter-spacing: 1px; font-weight: 600;">Diet
+                                                                                Class</label>
+                                                                        {{ form.diet_type(class="form-select
+                                                                        form-select-lg hover-target shadow-none") }}
+                                                                </div>
+                                                        </div>
+                                                        <div class="d-grid mt-5">
+                                                                <button type="submit"
+                                                                        class="btn btn-success btn-lg py-3 hover-target fw-bold text-dark fs-5">Execute
+                                                                        Transmission</button>
+                                                        </div>
+                                                </form>
+                                        </div>
+
+                                        <div class="tab-pane fade" id="voice-input">
+                                                <div class="text-center py-5">
+                                                        <h4 class="mb-4 text-white fw-light"
+                                                                style="font-family: 'Space Grotesk';">Intelligent
+                                                                Browser Audio Matrix</h4>
+                                                        <p class="text-muted mb-5">Click below and authorize microphone
+                                                                access. You have up to 15 seconds to speak.<br>Provide
+                                                                specific quantities (e.g., "I drove 15 kilometers").</p>
+
+                                                        <div class="position-relative d-inline-block">
+                                                                <button type="button" id="startVoiceBtn"
+                                                                        class="btn btn-outline-light rounded-circle hover-target d-flex align-items-center justify-content-center border-0 mx-auto"
+                                                                        style="width: 120px; height: 120px; background: rgba(255,255,255,0.05) !important; color: #fff !important; transition: all 0.3s; box-shadow: 0 0 20px rgba(0,229,117,0.2);">
+                                                                        <i class="bi bi-mic-fill" id="micIcon"
+                                                                                style="font-size: 3rem;"></i>
+                                                                </button>
+                                                                <div id="pulseRing"
+                                                                        class="position-absolute top-50 start-50 translate-middle rounded-circle border border-success opacity-0"
+                                                                        style="width: 120px; height: 120px; z-index: 1; pointer-events: none;">
+                                                                </div>
+                                                        </div>
+
+                                                        <h5 id="voiceStatus" class="mt-4 text-success"
+                                                                style="font-family: 'Space Grotesk'; opacity: 0; transition: opacity 0.3s;">
+                                                                Listening... Speak now.</h5>
+
+                                                        <form method="POST" id="voiceSubmitForm" class="d-none mt-4">
+                                                                <input type="hidden" name="voice_input" value="true">
+                                                                <input type="hidden" name="voice_transcript"
+                                                                        id="voiceTranscript">
+                                                                <button type="submit" class="btn btn-success">Sync Audio
+                                                                        Framework</button>
+                                                        </form>
+                                                </div>
+                                        </div>
+
+                                        <div class="tab-pane fade" id="custom-activity">
+                                                <form method="POST">
+                                                        <div class="mb-4">
+                                                                <label class="form-label text-muted small text-uppercase"
+                                                                        style="letter-spacing: 1px; font-weight: 600;">Activity
+                                                                        Matrix Data</label>
+                                                                <textarea class="form-control hover-target shadow-none"
+                                                                        name="custom_activity" rows="5"
+                                                                        placeholder="e.g., 'Flew an airplane for 500 km' or 'Used 10 kWh of electricity'"></textarea>
+                                                        </div>
+                                                        <div class="d-grid mt-4">
+                                                                <button type="submit"
+                                                                        class="btn btn-success btn-lg py-3 hover-target text-dark fw-bold fs-5">Compute
+                                                                        & Sync</button>
+                                                        </div>
+                                                </form>
+                                        </div>
+                                </div>
+                        </div>
+
+                        <div class="row g-4 mt-2 mb-5 gs-stagger">
+                                <div class="col-md-4">
+                                        <div class="bento-item p-4 text-center d-flex flex-column justify-content-center h-100 hover-target"
+                                                style="transition: transform 0.3s;"
+                                                onmouseenter="this.style.transform='translateY(-5px)'"
+                                                onmouseleave="this.style.transform='none'">
+                                                <i class="bi bi-hurricane text-success mb-3"
+                                                        style="font-size: 2.5rem;"></i>
+                                                <p class="small text-muted mb-0 lh-lg">Intelligent LLM parsing bypasses
+                                                        manual matrix entry.</p>
+                                        </div>
+                                </div>
+                                <div class="col-md-4">
+                                        <div class="bento-item p-4 text-center d-flex flex-column justify-content-center h-100 hover-target"
+                                                style="transition: transform 0.3s;"
+                                                onmouseenter="this.style.transform='translateY(-5px)'"
+                                                onmouseleave="this.style.transform='none'">
+                                                <i class="bi bi-cpu mb-3"
+                                                        style="font-size: 2.5rem; color: #ff3366;"></i>
+                                                <p class="small text-muted mb-0 lh-lg">Strict quantitative calculations
+                                                        block hallucinated outputs.</p>
+                                        </div>
+                                </div>
+                                <div class="col-md-4">
+                                        <div class="bento-item p-4 text-center d-flex flex-column justify-content-center h-100 hover-target"
+                                                style="transition: transform 0.3s;"
+                                                onmouseenter="this.style.transform='translateY(-5px)'"
+                                                onmouseleave="this.style.transform='none'">
+                                                <i class="bi bi-shield-check text-info mb-3"
+                                                        style="font-size: 2.5rem;"></i>
+                                                <p class="small text-muted mb-0 lh-lg">Secure verification protects
+                                                        network leaderboard states.</p>
+                                        </div>
+                                </div>
+                        </div>
+
+                </div>
+        </div>
+</div>
+
+<style>
+        /* Override bootstrap active pill color for dark UI */
+        .nav-pills .nav-link {
+                color: var(--text-secondary) !important;
+        }
+
+        .nav-pills .nav-link.active {
+                background-color: var(--brand-green) !important;
+                color: #000 !important;
+                box-shadow: 0 0 20px rgba(0, 229, 117, 0.3);
+        }
+</style>
+
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+                gsap.from(".gs-reveal", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+                gsap.from(".gs-stagger > div", { y: 40, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.2 });
+
+                const startVoiceBtn = document.getElementById('startVoiceBtn');
+                const micIcon = document.getElementById('micIcon');
+                const voiceStatus = document.getElementById('voiceStatus');
+                const voiceSubmitForm = document.getElementById('voiceSubmitForm');
+                const voiceTranscript = document.getElementById('voiceTranscript');
+                const pulseRing = document.getElementById('pulseRing');
+                let pulseAnim;
+
+                if (startVoiceBtn) {
+                        startVoiceBtn.addEventListener('click', () => {
+                                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                                        voiceStatus.innerText = "Error: Audio receptor not natively supported in this browser. Please use the Custom Matrix tab.";
+                                        voiceStatus.className = "mt-4 text-danger";
+                                        voiceStatus.style.opacity = 1;
+                                        return;
+                                }
+
+                                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                                const recognition = new SpeechRecognition();
+                                recognition.continuous = false;
+                                recognition.interimResults = false;
+
+                                recognition.onstart = () => {
+                                        voiceStatus.innerText = "Listening... Speak your activity now (up to 15s)";
+                                        voiceStatus.className = "mt-4 text-success";
+                                        voiceStatus.style.opacity = 1;
+                                        micIcon.className = "bi bi-soundwave";
+                                        startVoiceBtn.style.color = "var(--brand-green)";
+
+                                        pulseAnim = gsap.to(pulseRing, { scale: 1.8, opacity: 0, duration: 1.5, repeat: -1 });
+                                };
+
+                                recognition.onresult = (e) => {
+                                        const transcript = e.results[0][0].transcript;
+                                        voiceStatus.innerText = "Processing transcript: " + transcript;
+                                        voiceTranscript.value = transcript;
+
+                                        // Auto submit cleanly to the backend
+                                        setTimeout(() => {
+                                                voiceSubmitForm.submit();
+                                        }, 800);
+                                };
+
+                                recognition.onerror = (e) => {
+                                        voiceStatus.innerText = "Audio hardware error (or 15s timeout): " + e.error;
+                                        voiceStatus.className = "mt-4 text-danger";
+                                        resetMicBtn();
+                                };
+
+                                recognition.onend = () => {
+                                        resetMicBtn();
+                                };
+
+                                recognition.start();
+                        });
+
+                        function resetMicBtn() {
+                                micIcon.className = "bi bi-mic-fill";
+                                startVoiceBtn.style.color = "#fff";
+                                if (pulseAnim) pulseAnim.kill();
+                                gsap.set(pulseRing, { scale: 1, opacity: 0 });
+                        }
+                }
+        });
+</script>
+{% endblock %}

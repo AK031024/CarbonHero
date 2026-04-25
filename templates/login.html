@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container py-5 gs-reveal" style="min-height: 80vh; display: flex; align-items: center;">
+    <div class="row w-100 justify-content-center m-0">
+        <div class="col-md-8 col-lg-5">
+            <div class="text-center mb-5">
+                <span class="tech-text d-block mb-3"
+                    style="font-size: 0.75rem; letter-spacing: 3px; color: var(--brand-green); text-transform: uppercase;">Authentication</span>
+                <h1 class="display-5 fw-bold text-white mb-2" style="font-family: 'Space Grotesk';">System Login</h1>
+                <p class="text-muted">Initialize secure connection to network.</p>
+            </div>
+
+            <div class="bento-item p-4 p-md-5 position-relative overflow-hidden mb-5">
+                <div class="position-absolute d-none d-md-block"
+                    style="top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, var(--brand-green) 0%, transparent 70%); opacity: 0.05; pointer-events: none; mix-blend-mode: screen;">
+                </div>
+
+                <form method="POST" class="needs-validation position-relative z-index-1" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted small text-uppercase fw-bold"
+                            style="letter-spacing: 1px;">User Node Identifier</label>
+                        {{ form.email(class="form-control form-control-lg hover-target shadow-none bg-transparent ps-4
+                        py-3", placeholder="name@network.com") }}
+                        {% if form.email.errors %}
+                        {% for error in form.email.errors %}
+                        <div class="text-danger small mt-2"><i class="bi bi-exclamation-square me-1"></i>{{ error }}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label text-muted small text-uppercase fw-bold"
+                            style="letter-spacing: 1px;">Access Key</label>
+                        {{ form.password(class="form-control form-control-lg hover-target shadow-none bg-transparent
+                        ps-4 py-3", placeholder="Enter key...") }}
+                        {% if form.password.errors %}
+                        {% for error in form.password.errors %}
+                        <div class="text-danger small mt-2"><i class="bi bi-exclamation-square me-1"></i>{{ error }}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid mb-4 mt-2">
+                        {{ form.submit(class="btn btn-success btn-lg py-3 hover-target fw-bold text-dark fs-5
+                        text-uppercase") }}
+                    </div>
+
+                    <div class="text-center mt-4 pt-4 border-top"
+                        style="border-color: rgba(255,255,255,0.05) !important;">
+                        <p class="mb-0 text-muted">New node in the network?
+                            <a href="{{ url_for('signup') }}"
+                                class="text-success fw-bold ms-2 hover-target text-uppercase"
+                                style="letter-spacing: 1px; font-size: 0.85rem;">Establish Connection</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="row g-3 text-center gs-stagger">
+                <div class="col-4">
+                    <i class="bi bi-graph-up text-success fs-3 mb-2 d-block"></i>
+                    <span class="small text-muted text-uppercase"
+                        style="letter-spacing: 1px; font-size: 0.7rem;">Analytics</span>
+                </div>
+                <div class="col-4 border-start border-end" style="border-color: rgba(255,255,255,0.05) !important;">
+                    <i class="bi bi-trophy text-warning fs-3 mb-2 d-block"></i>
+                    <span class="small text-muted text-uppercase"
+                        style="letter-spacing: 1px; font-size: 0.7rem;">Rewards</span>
+                </div>
+                <div class="col-4">
+                    <i class="bi bi-people text-info fs-3 mb-2 d-block"></i>
+                    <span class="small text-muted text-uppercase"
+                        style="letter-spacing: 1px; font-size: 0.7rem;">Network</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        gsap.from(".gs-reveal", { y: 30, opacity: 0, duration: 1, ease: "power3.out" });
+        gsap.from(".gs-stagger > div", { y: 20, opacity: 0, duration: 0.8, stagger: 0.1, ease: "power3.out", delay: 0.4 });
+    });
+</script>
+{% endblock %}

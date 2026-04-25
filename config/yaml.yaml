@@ -1,0 +1,11 @@
+apis:
+   gemini:
+      key: "AIzaSyCrBI5R71tN_mckeqjpQDIyPoRKWc72yus"
+   climate_news:
+      key: "991c44639fd043a3bb285a813cb61862"
+      endpoint: "https://api.climatenews.org/v1"
+   air_quality:
+      key: "your-air-quality-api-key"
+      endpoint: "https://api.airquality.com/v1"
+   background_gen:
+      key: "your-background-gen-api-key"
